@@ -1,91 +1,95 @@
 ---
-import BaseLayout from '../components/BaseLayout.astro';
-import Icon from '../components/Icon.astro';
-import { servicePillars } from '../data/services';
+import BaseLayout from "../components/BaseLayout.astro";
+import Icon from "../components/Icon.astro";
+import { servicePillars } from "../data/services";
 
 const description =
-  'Innovative thinking. Better engineering. Tangible business results. Software engineering and technology consulting that moves your business forward.';
+  "Innovative thinking. Better engineering. Tangible business results. Software engineering and technology consulting that moves your business forward.";
 const organization = {
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: 'SICO Technologies',
-  url: 'https://sicotechnologies.com/',
-  logo: 'https://sicotechnologies.com/assets/branding/PNG/sico-symbol-color-600w.png',
-  email: 'info@sicotechnologies.com',
-  slogan: 'Think Beyond. Build Better.',
-  areaServed: 'Southern California, USA',
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "SICO Technologies",
+  url: "https://sicotechnologies.com/",
+  logo: "https://sicotechnologies.com/assets/branding/PNG/sico-symbol-color-600w.png",
+  email: "info@sicotechnologies.com",
+  slogan: "Think Beyond. Build Better.",
+  areaServed: "Southern California, USA",
   description:
-    'A boutique software engineering and technology consulting firm. Engineering Better Businesses.',
+    "A boutique software engineering and technology consulting firm. Engineering Better Businesses.",
 };
 
 const audiences = [
   {
-    name: 'Mid-Market Organizations',
+    name: "Mid-Market Organizations",
     description:
-      'Unlock greater value from your technology investments, strengthen operational capabilities and position your business for its next stage of growth.',
+      "Unlock greater value from your technology investments, strengthen operational capabilities and position your business for its next stage of growth.",
   },
   {
-    name: 'Startups & Emerging Companies',
+    name: "Startups & Emerging Companies",
     description:
-      'Bring bold ideas to life, accelerate your journey to market and establish a technology foundation built for growth.',
+      "Bring bold ideas to life, accelerate your journey to market and establish a technology foundation built for growth.",
   },
   {
-    name: 'Small & Midsize Businesses',
+    name: "Small & Midsize Businesses",
     description:
-      'Make technology work harder for your business. Streamline operations, improve productivity and access engineering expertise aligned with your needs.',
+      "Make technology work harder for your business. Streamline operations, improve productivity and access engineering expertise aligned with your needs.",
   },
   {
-    name: 'Enterprise Organizations',
+    name: "Enterprise Organizations",
     description:
-      'Extend your engineering capabilities, accelerate innovation and advance your strategic technology initiatives with specialized expertise.',
+      "Extend your engineering capabilities, accelerate innovation and advance your strategic technology initiatives with specialized expertise.",
   },
 ];
 
 const differences = [
   {
-    name: 'Business-Driven Innovation',
+    name: "Business-Driven Innovation",
     description:
-      'Your business objectives drive our technology decisions. We align innovation, technical expertise and engineering excellence with your ambitions to deliver measurable value and tangible business results.',
+      "Your business objectives drive our technology decisions. We align innovation, technical expertise and engineering excellence with your ambitions to deliver measurable value and tangible business results.",
   },
   {
-    name: 'Human-Led. AI-Enabled.',
+    name: "Human-Led. AI-Enabled.",
     description:
-      'Experience the combination of human expertise and AI-enabled engineering — accelerating delivery, enhancing quality and maximizing your technology investment.',
+      "Experience the combination of human expertise and AI-enabled engineering — accelerating delivery, enhancing quality and maximizing your technology investment.",
   },
   {
-    name: 'Quality-First Mindset',
+    name: "Quality-First Mindset",
     description:
-      'Quality is never an afterthought. Guided by our sQ4 methodology, we integrate a quality-first mindset into every stage of your engagement.',
+      "Quality is never an afterthought. Guided by our sQ4 methodology, we integrate a quality-first mindset into every stage of your engagement.",
   },
   {
-    name: 'Partnership Beyond Delivery',
+    name: "Partnership Beyond Delivery",
     description:
-      'We approach every engagement as a partnership, aligning our expertise with your ambitions and keeping your long-term business success in focus.',
+      "We approach every engagement as a partnership, aligning our expertise with your ambitions and keeping your long-term business success in focus.",
   },
 ];
 
 const stages = [
   {
-    name: 'Visualize',
+    name: "Visualize",
+    icon: "eye",
     description:
-      "Understand your business, envision what's possible and discover new ways to create business value.",
+      "Understand your business, envision what’s possible and discover new ways to create business value.",
   },
   {
-    name: 'Plan',
+    name: "Plan",
+    icon: "advise",
     description:
-      'Design innovative solutions and actionable strategies that transform your business vision into a blueprint for success.',
+      "Design innovative solutions and actionable strategies that transform your business vision into a blueprint for success.",
   },
   {
-    name: 'Create',
+    name: "Create",
+    icon: "build",
     description:
-      'Transform your ideas into tangible solutions through engineering excellence, collaboration and innovation.',
+      "Transform your ideas into tangible solutions through engineering excellence, collaboration and innovation.",
   },
   {
-    name: 'Experience',
+    name: "Experience",
+    icon: "elevate",
     description:
-      'Experience tangible business results that empower your people, strengthen your operations and unlock new possibilities for growth.',
+      "Experience tangible business results that empower your people, strengthen your operations and unlock new possibilities for growth.",
   },
-];
+] as const;
 ---
 
 <BaseLayout
@@ -97,23 +101,36 @@ const stages = [
   <section class="hero-home">
     <div class="container hero-home-inner">
       <div class="hero-home-copy">
-        <p class="eyebrow">Think Beyond. Build Better.</p>
+        <p class="eyebrow">THINK BEYOND. BUILD BETTER.</p>
         <h1>
           <span>Innovative Thinking.</span>
           <span>Better Engineering.</span>
-          <span>Tangible Business Results.</span>
+          <span>Tangible Results.</span>
         </h1>
         <p>
-          We combine strategic technology expertise, software engineering and forward-thinking innovation to help
-          businesses operate smarter, compete stronger and grow with confidence.
+          Combining strategic technology expertise, software engineering and
+          forward-thinking innovation to help businesses operate smarter,
+          compete stronger and grow with confidence.
         </p>
         <div class="hero-actions">
-          <a class="button button-red" href="/contact/">Build With Us <span aria-hidden="true">→</span></a>
-          <a class="button button-outline" href="/services/">Explore Our Services <span aria-hidden="true">→</span></a>
+          <a class="button button-red" href="/contact/">
+            Build With Us <span aria-hidden="true">→</span>
+          </a>
+          <a class="button button-outline" href="/services/">
+            Explore Our Services <span aria-hidden="true">→</span>
+          </a>
         </div>
       </div>
-      <div class="hero-visual" aria-hidden="true">
-        <img src="/assets/branding/SVG/sico-symbol-reverse.svg" alt="" width="542" height="365" />
+      <div class="hero-visual">
+        <img
+          src="/assets/images/software-engineering-collaboration.webp"
+          alt="Three professionals collaborating while reviewing a software design and data model on a computer display."
+          width="1376"
+          height="768"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        />
       </div>
     </div>
   </section>
@@ -123,12 +140,17 @@ const stages = [
       <div class="section-intro">
         <p class="eyebrow">What We Do</p>
         <h2>Build. Advise. Elevate.</h2>
-        <p>Engineering expertise, strategic insight and continuous innovation — delivering tangible business results.</p>
+        <p>
+          Engineering expertise, strategic insight and continuous innovation —
+          delivering tangible business results.
+        </p>
       </div>
       <div class="pillar-card-grid">
         {servicePillars.map((pillar) => (
           <article class="pillar-card">
-            <div class="pillar-card-icon"><Icon name={pillar.id} size={24} /></div>
+            <div class="pillar-card-icon">
+              <Icon name={pillar.id} size={30} />
+            </div>
             <h3>{pillar.name}</h3>
             <p>{pillar.tagline}</p>
             <a class="text-link" href={`/services/#${pillar.id}`}>
@@ -144,8 +166,15 @@ const stages = [
     <div class="container">
       <div class="section-intro">
         <p class="eyebrow">Who We Serve</p>
-        <h2>Any Stage. Any Scale. One Standard.</h2>
-        <p>A tailored approach to your size, roadmap, and business goals — delivered with innovation, engineering excellence, and a quality-first mindset.</p>
+        <h2>
+          <span>Any Stage.</span> <span>Any Scale.</span>{" "}
+          <span class="text-accent">One Standard.</span>
+        </h2>
+        <p>
+          A tailored approach to your size, roadmap, and business goals —
+          delivered with innovation, engineering excellence, and a quality-first
+          mindset.
+        </p>
       </div>
       <div class="serve-grid">
         {audiences.map((audience) => (
@@ -162,8 +191,13 @@ const stages = [
     <div class="container">
       <div class="section-intro">
         <p class="eyebrow">The SICO Difference</p>
-        <h2>Engineering Better Businesses.</h2>
-        <p>What sets us apart isn't simply what we deliver, but how we think, how we build and how we engage with your business.</p>
+        <h2>
+          Engineering <span class="text-accent">Better</span> Businesses.
+        </h2>
+        <p>
+          What sets us apart isn't simply what we deliver, but how we think, how
+          we build and how we engage with your business.
+        </p>
       </div>
       <div class="difference-grid">
         {differences.map((difference) => (
@@ -178,33 +212,46 @@ const stages = [
 
   <section class="section-pad approach-section">
     <div class="container">
-      <div class="section-intro">
-        <p class="eyebrow">Our Approach — sQ4</p>
-        <h2>Envision the possibilities. Experience the results.</h2>
-        <p>sQ4 is our quality-driven, collaborative and iterative methodology for transforming business opportunities into tangible results through four interconnected stages.</p>
+      <div class="approach-intro">
+        <p class="eyebrow approach-kicker">Our Approach</p>
+        <h2 class="approach-title">
+          The <span class="approach-accent">sQ4</span> Methodology
+        </h2>
+        <p class="approach-subtitle">
+          <span class="approach-accent">Envision</span> the possibilities.{" "}
+          <span class="approach-accent">Experience</span> the results.
+        </p>
+        <p class="approach-description">
+          <strong class="approach-accent">sQ4</strong> is our
+          <strong class="approach-accent">&nbsp;quality-driven</strong>,
+          collaborative and iterative methodology for transforming business
+          opportunities into tangible results through four interconnected
+          stages.
+        </p>
       </div>
 
-      <div class="sq4-diagram" role="img" aria-label="sQ4 methodology: Visualize, Plan, Create, Experience. Quality is the guiding principle at every stage.">
+      <div class="sq4-stages">
         {stages.map((stage) => (
-          <div class="sq4-stage">
-            <strong>{stage.name}</strong>
-            <span>Quality first</span>
-          </div>
-        ))}
-      </div>
-
-      <div class="home-approach-stages">
-        {stages.map((stage) => (
-          <article>
+          <article class={`sq4-stage sq4-stage-${stage.name.toLowerCase()}`}>
+            <Icon name={stage.icon} size={38} class="sq4-stage-icon" />
             <h3>{stage.name}</h3>
+            <span class="sq4-stage-rule" aria-hidden="true"></span>
             <p>{stage.description}</p>
           </article>
         ))}
       </div>
 
       <div class="sq4-quality">
-        <h3>Quality First. At Every Stage.</h3>
-        <p>Quality First is the guiding principle of sQ4. It shapes how we think, design, engineer and deliver, with an unwavering commitment to excellence.</p>
+        <div class="sq4-quality-title">
+          <h3>
+            <span class="approach-accent">Quality</span> at every stage
+          </h3>
+        </div>
+        <p>
+          Quality is the foundation of sQ4. It guides how we visualize
+          opportunities, plan solutions, create with precision and deliver
+          meaningful, lasting results.
+        </p>
       </div>
     </div>
   </section>

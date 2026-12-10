@@ -7,7 +7,22 @@ const isServices = pathname === '/services/';
 <header class="site-header">
   <div class="header-inner container">
     <a class="header-logo" href="/" aria-label="SICO Technologies home">
-      <img src="/assets/branding/SVG/sico-horizontal-color.svg" alt="SiCO Technologies" />
+      <img
+        class="header-logo-symbol"
+        src="/assets/branding/SVG/sico-symbol-color.svg"
+        width="542"
+        height="365"
+        alt=""
+        aria-hidden="true"
+      />
+      <img
+        class="header-logo-wordmark"
+        src="/assets/branding/SVG/sico-wordmark-color.svg"
+        width="1648"
+        height="200"
+        alt=""
+        aria-hidden="true"
+      />
     </a>
     <button
       class="menu-toggle"
@@ -33,7 +48,9 @@ const isServices = pathname === '/services/';
       </details>
       <a class:list={['nav-link', pathname === '/about/' && 'is-active']} href="/about/" aria-current={pathname === '/about/' ? 'page' : undefined}>About Us</a>
       <a class:list={['nav-link', pathname === '/contact/' && 'is-active']} href="/contact/" aria-current={pathname === '/contact/' ? 'page' : undefined}>Contact</a>
-      <a class="button button-small button-red header-cta" href="/contact/">Build With Us</a>
+      <a class="header-cta" href="/contact/">
+        Build With Us <span class="header-cta-arrow" aria-hidden="true">→</span>
+      </a>
     </nav>
   </div>
 </header>
