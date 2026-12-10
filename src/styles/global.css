@@ -525,7 +525,7 @@ textarea {
 
 .footer-connect svg {
   flex: 0 0 auto;
-  color: #ff8296;
+  /*color: #ff8296;*/
 }
 
 .footer-bottom {
@@ -949,7 +949,7 @@ textarea {
 }
 
 .approach-section {
-  padding-block: 112px 96px;
+  padding-block: 0px 96px;
   background: #fff;
 }
 
@@ -1017,12 +1017,11 @@ textarea {
 .sq4-stages {
   --sq4-circle-size: clamp(210px, 17.15vw, 329px);
   --sq4-circle-overlap: clamp(38px, 3.15vw, 60px);
-
   display: flex;
   width: 100%;
   align-items: center;
   justify-content: center;
-  margin: 55px auto 56px;
+  margin: 60px auto 60px;
 }
 
 .sq4-stage {
@@ -1263,7 +1262,7 @@ textarea {
 .about-story-copy p {
   margin: 0 0 18px;
   color: #4f4f4f;
-  font-size: 14px;
+  font-size: 18px;
 }
 
 .about-story-copy p:last-child {
