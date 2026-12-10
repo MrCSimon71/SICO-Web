@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../components/BaseLayout.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Icon from '../components/Icon.astro';
+import PageHero from '../components/PageHero.astro';
+
+const description =
+  "Your next move starts here. Share what you're building, solving or exploring and let's discuss how we can help your business move forward.";
+---
+
+<BaseLayout
+  title="Contact Us | SICO Technologies"
+  description={description}
+  canonicalPath="/contact/"
+  contactPage
+>
+  <PageHero
+    eyebrow="Contact Us"
+    title="Your Next Move Starts Here."
+    description="Share what you're building, solving or exploring — and let's talk about how we can help you move forward with confidence."
+  />
+  <section class="contact-section">
+    <div class="container contact-layout">
+      <div class="contact-info">
+        <p class="eyebrow">Get in Touch</p>
+        <h2>Let's Connect.</h2>
+        <div class="contact-detail">
+          <Icon name="mail" size={22} />
+          <a href="mailto:info@sicotechnologies.com">info@sicotechnologies.com</a>
+        </div>
+        <div class="contact-detail">
+          <Icon name="map-pin" size={22} />
+          <span>Southern California, USA</span>
+        </div>
+      </div>
+      <ContactForm />
+    </div>
+  </section>
+</BaseLayout>

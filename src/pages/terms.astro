@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../components/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+
+const description = 'Terms governing access to and use of the SICO Technologies website.';
+---
+
+<BaseLayout
+  title="Terms of Use | SICO Technologies"
+  description={description}
+  canonicalPath="/terms/"
+  noindex
+>
+  <PageHero eyebrow="Terms of Use" title="Terms of Use." description="Last updated: December 10, 2026" />
+  <article class="container legal-content">
+    <p>These draft terms are provided for owner review and are not legal advice. By accessing this website, you agree to use it lawfully and in accordance with these terms.</p>
+
+    <h2>Website Content and Intellectual Property</h2>
+    <p>The website and its content are provided by SICO Technologies. Unless otherwise stated, website content, text, graphics, and design may not be copied, modified, distributed, or used commercially without prior written permission. SICO Technologies names and logos identify the business and are not presented as registered trademarks.</p>
+
+    <h2>Permitted Use</h2>
+    <p>You may access and use this website for lawful informational purposes. You may not interfere with the website's operation, attempt unauthorized access, introduce malicious code, or use the website in a way that violates applicable law or the rights of others.</p>
+
+    <h2>No Professional or Transactional Commitment</h2>
+    <p>Website content is general information, not professional advice or a binding offer. Sending an inquiry does not create a client, advisory, employment, or other contractual relationship. Any engagement is subject to a separate written agreement.</p>
+
+    <h2>Disclaimer</h2>
+    <p>This website and its content are provided on an “as is” and “as available” basis to the extent permitted by law. SICO Technologies makes no warranties, express or implied, regarding availability, accuracy, completeness, or suitability of website content.</p>
+
+    <h2>Limitation of Liability</h2>
+    <p>To the extent permitted by applicable law, SICO Technologies will not be liable for indirect, incidental, special, consequential, or punitive damages arising from access to or use of this website. Nothing in these terms limits liability where such a limitation is not permitted by law.</p>
+
+    <h2>Governing Law</h2>
+    <p>These terms are governed by the laws of the State of California, without regard to conflict-of-law principles, subject to applicable law. Any permitted venue will be determined consistent with applicable law.</p>
+
+    <h2>Updates and Contact</h2>
+    <p>These terms may be updated as website practices change. Questions may be sent to <a href="mailto:info@sicotechnologies.com">info@sicotechnologies.com</a>.</p>
+  </article>
+</BaseLayout>

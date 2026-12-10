@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../components/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import PillarHeading from '../components/PillarHeading.astro';
+import ServicesAnchorNav from '../components/ServicesAnchorNav.astro';
+import { servicePillars } from '../data/services';
+
+const description =
+  'Explore our software engineering, technology consulting and engineering excellence services. Build. Advise. Elevate.';
+const serviceStructuredData = servicePillars.flatMap((pillar) =>
+  pillar.services.map((service) => ({
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: service.name,
+    description: service.description,
+    serviceType: pillar.category,
+    provider: {
+      '@type': 'Organization',
+      name: 'SICO Technologies',
+      url: 'https://sicotechnologies.com/',
+    },
+    areaServed: 'Southern California, USA',
+  })),
+);
+---
+
+<BaseLayout
+  title="Software Engineering & Consulting Services | SICO Technologies"
+  description={description}
+  canonicalPath="/services/"
+  structuredData={serviceStructuredData}
+>
+  <PageHero
+    eyebrow="Our Services"
+    title="Build. Advise. Elevate."
+    description="Engineering expertise, strategic insight and continuous innovation — delivering tangible business results."
+  />
+  <div class="services-page-content">
+    <ServicesAnchorNav />
+    {servicePillars.map((pillar) => (
+      <section class="service-pillar-section" id={pillar.id} aria-labelledby={`${pillar.id}-heading`}>
+        <div class="container">
+          <PillarHeading pillar={pillar} />
+          <p class="service-tagline">{pillar.tagline}</p>
+          <p class="service-introduction">{pillar.introduction}</p>
+          <div class="service-grid">
+            {pillar.services.map((service) => (
+              <article class="service-card">
+                <h3>{service.name}</h3>
+                <p>{service.description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    ))}
+  </div>
+</BaseLayout>

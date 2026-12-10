@@ -1,0 +1,15 @@
+---
+const { contactPage = false } = Astro.props;
+---
+
+<section class="closing-cta" aria-labelledby="closing-cta-title">
+  <div class="container closing-cta-inner">
+    <div>
+      <h2 id="closing-cta-title">Let's Build Something Better.</h2>
+      <p>No matter what stage your business is at today, let's explore what's possible tomorrow. Together, we can turn your vision into tangible business results.</p>
+    </div>
+    <a class="button button-white" href={contactPage ? '/contact/#inquiry-form' : '/contact/'}>
+      Build With Us <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</section>

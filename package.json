@@ -1,0 +1,30 @@
+{
+  "name": "sico-web",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "dev:pages": "npm run build && wrangler pages dev dist --binding MOCK_CONTACT_DELIVERY=true --compatibility-date=2026-12-10",
+    "typecheck": "astro check && tsc --noEmit",
+    "build": "npm run typecheck && astro build",
+    "preview": "astro preview",
+    "test": "node --experimental-strip-types --test functions/api/contact.test.ts functions/_middleware.test.ts"
+  },
+  "dependencies": {
+    "@fontsource/poppins": "^5.2.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "astro": "^7.5.0",
+    "typescript": "^5.7.3",
+    "wrangler": "^4.10.0"
+  },
+  "overrides": {
+    "svgo": {
+      "css-select": "^7.0.0",
+      "css-what": "^8.1.0"
+    },
+    "css-what": "^8.1.0"
+  }
+}

@@ -1,0 +1,83 @@
+---
+import '@fontsource/poppins/400.css';
+import '@fontsource/poppins/500.css';
+import '@fontsource/poppins/600.css';
+import '@fontsource/poppins/700.css';
+import '../styles/global.css';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import ClosingCta from './ClosingCta.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  noindex?: boolean;
+  contactPage?: boolean;
+  structuredData?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  canonicalPath = Astro.url.pathname,
+  noindex = false,
+  contactPage = false,
+  structuredData,
+} = Astro.props;
+const canonicalUrl = new URL(canonicalPath, Astro.site);
+const socialImage = new URL('/assets/branding/PNG/sico-symbol-color-600w.png', Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111111" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/assets/branding/favicon.svg" />
+    <link rel="alternate icon" href="/assets/branding/favicon.ico" />
+    {noindex && <meta name="robots" content="noindex,follow" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SICO Technologies" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:alt" content="SICO Technologies official brand mark" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
+    <meta name="twitter:image:alt" content="SICO Technologies official brand mark" />
+    {structuredData && (
+      <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    )}
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <Header />
+    <main id="main-content"><slot /></main>
+    <ClosingCta contactPage={contactPage} />
+    <Footer />
+    <script>
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.querySelectorAll<HTMLAnchorElement>('.closing-cta a[href="/contact/#inquiry-form"]').forEach((link) => {
+        link.addEventListener('click', (event) => {
+          if (window.location.pathname !== '/contact/') return;
+          const form = document.querySelector('#inquiry-form');
+          if (!form) return;
+          event.preventDefault();
+          form.scrollIntoView({ behavior: reducedMotion ? 'instant' : 'smooth', block: 'start' });
+          history.replaceState(null, '', '#inquiry-form');
+          window.setTimeout(() => {
+            form.querySelector<HTMLElement>('input, select, textarea')?.focus({ preventScroll: true });
+          }, reducedMotion ? 0 : 450);
+        });
+      });
+    </script>
+  </body>
+</html>

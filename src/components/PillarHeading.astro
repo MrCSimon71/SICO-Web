@@ -1,0 +1,19 @@
+---
+import Icon from './Icon.astro';
+import type { ServicePillar } from '../data/services';
+
+interface Props {
+  pillar: ServicePillar;
+  dark?: boolean;
+}
+
+const { pillar, dark = false } = Astro.props;
+---
+
+<div class:list={['pillar-heading', dark && 'pillar-heading-dark']}>
+  <Icon name={pillar.id} size={31} />
+  <div>
+    <p>{pillar.category}</p>
+    <h2 id={`${pillar.id}-heading`}>{pillar.name}</h2>
+  </div>
+</div>

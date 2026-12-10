@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../components/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+
+const description = 'Learn how SICO Technologies handles information submitted through its website inquiry form.';
+---
+
+<BaseLayout
+  title="Privacy Policy | SICO Technologies"
+  description={description}
+  canonicalPath="/privacy/"
+  noindex
+>
+  <PageHero eyebrow="Privacy Policy" title="Privacy Policy." description="Last updated: December 10, 2026" />
+  <article class="container legal-content">
+    <p>This draft explains how SICO Technologies handles information submitted through this website. It is provided for owner review and is not legal advice.</p>
+
+    <h2>Information You Submit</h2>
+    <p>When you send an inquiry, we receive the information you provide: your name, email address, optional phone number and company name, area of interest, and message. Please do not include sensitive personal information in your inquiry.</p>
+
+    <h2>How We Use Inquiry Information</h2>
+    <p>We use inquiry information to review and respond to your request and to communicate about a potential business engagement. The website does not save inquiry submissions to an application database. Messages accepted by our email provider are delivered to the SICO Technologies mailbox and may be retained there as needed to respond and maintain business correspondence. Mailbox retention and deletion follow the settings and practices of that service.</p>
+
+    <h2>Service Providers and Technical Information</h2>
+    <p>Cloudflare provides website hosting and the Turnstile security check used to help prevent automated form submissions. Resend processes form submissions for email delivery, and Microsoft 365 hosts the mailbox that receives inquiries. These providers may process technical information, such as network and browser data, to provide, secure and operate their services. Please refer to their privacy information for details about their processing. The website does not use analytics tools.</p>
+
+    <h2>Security</h2>
+    <p>We use service providers and reasonable safeguards intended to protect information in transit and during handling. No method of internet transmission or storage can be guaranteed to be completely secure.</p>
+
+    <h2>Your Requests</h2>
+    <p>For a question or request about information you submitted, contact <a href="mailto:info@sicotechnologies.com">info@sicotechnologies.com</a>.</p>
+
+    <h2>Changes and Contact</h2>
+    <p>This policy may be updated as website practices change. Questions about this draft or our privacy practices can be sent to <a href="mailto:info@sicotechnologies.com">info@sicotechnologies.com</a>.</p>
+  </article>
+</BaseLayout>

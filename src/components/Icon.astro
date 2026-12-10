@@ -1,0 +1,62 @@
+---
+interface Props {
+  name:
+    | 'build'
+    | 'advise'
+    | 'elevate'
+    | 'target'
+    | 'telescope'
+    | 'lightbulb'
+    | 'shield-check'
+    | 'handshake'
+    | 'mail'
+    | 'map-pin'
+    | 'arrow'
+    | 'menu'
+    | 'close';
+  size?: number;
+  class?: string;
+}
+
+const { name, size = 24, class: className } = Astro.props;
+const paths: Record<Props['name'], string> = {
+  build:
+    '<path d="m16 18 6-6-6-6M8 6l-6 6 6 6m6-16-4 20"/>',
+  advise:
+    '<circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3 6.3-2.1z"/>',
+  elevate:
+    '<path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-5 5"/>',
+  target:
+    '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+  telescope:
+    '<path d="m10.065 12.493-6.18 1.318a.5.5 0 0 1-.574-.336l-.72-2.52a.5.5 0 0 1 .254-.59l5.445-2.722"/><path d="m14.366 6.511 1.294 4.528"/><path d="m16.72 13.9 1.845 6.455"/><path d="m7.155 13.584 2.564 8.976"/><path d="m8 8 9.5-4.75a.5.5 0 0 1 .68.31l1.5 5.25a.5.5 0 0 1-.31.62L10 13"/>',
+  lightbulb:
+    '<path d="M9 18h6m-5 4h4m-2-4v-3"/><path d="M8.2 14.5a7 7 0 1 1 7.6 0c-.9.6-1.3 1.5-1.4 2.5H9.6c-.1-1-.5-1.9-1.4-2.5z"/>',
+  'shield-check':
+    '<path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/><path d="m9 12 2 2 4-4"/>',
+  handshake:
+    '<path d="m11 17 2 2a2 2 0 0 0 3-3"/><path d="m14 14 2 2a2 2 0 0 0 3-3l-3.5-3.5a2 2 0 0 0-3 0l-1 1"/><path d="m3 12 6-6 4 1 3-1 5 5"/><path d="m3 12 5 5a2 2 0 0 0 3-3l-2-2"/>',
+  mail:
+    '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+  'map-pin':
+    '<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
+  arrow: '<path d="M7 17 17 7M7 7h10v10"/>',
+  menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+  close: '<path d="m18 6-12 12M6 6l12 12"/>',
+};
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  class={className}
+  set:html={paths[name]}
+/>

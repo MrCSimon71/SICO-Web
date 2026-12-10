@@ -1,0 +1,79 @@
+---
+import Icon from './Icon.astro';
+const pathname = Astro.url.pathname;
+const isServices = pathname === '/services/';
+---
+
+<header class="site-header">
+  <div class="header-inner container">
+    <a class="header-logo" href="/" aria-label="SICO Technologies home">
+      <img src="/assets/branding/SVG/sico-horizontal-color.svg" alt="SiCO Technologies" />
+    </a>
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-label="Open navigation"
+      aria-expanded="false"
+      aria-controls="primary-navigation"
+    >
+      <Icon name="menu" size={25} class="menu-open-icon" />
+      <Icon name="close" size={25} class="menu-close-icon" />
+    </button>
+    <nav class="primary-navigation" id="primary-navigation" aria-label="Main navigation">
+      <details class:list={['services-menu', isServices && 'is-active']}>
+        <summary aria-current={isServices ? 'page' : undefined}>
+          Services <span class="chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="services-dropdown">
+          <a href="/services/#build"><Icon name="build" size={19} /> Software Engineering</a>
+          <a href="/services/#advise"><Icon name="advise" size={19} /> Technology Consulting</a>
+          <a href="/services/#elevate"><Icon name="elevate" size={19} /> Engineering Excellence</a>
+          <a class="dropdown-overview" href="/services/">Explore all services <span aria-hidden="true">→</span></a>
+        </div>
+      </details>
+      <a class:list={['nav-link', pathname === '/about/' && 'is-active']} href="/about/" aria-current={pathname === '/about/' ? 'page' : undefined}>About Us</a>
+      <a class:list={['nav-link', pathname === '/contact/' && 'is-active']} href="/contact/" aria-current={pathname === '/contact/' ? 'page' : undefined}>Contact</a>
+      <a class="button button-small button-red header-cta" href="/contact/">Build With Us</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const menuToggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const navigation = document.querySelector<HTMLElement>('.primary-navigation');
+  const servicesMenu = document.querySelector<HTMLDetailsElement>('.services-menu');
+
+  function closeNavigation() {
+    if (!menuToggle || !navigation) return;
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.setAttribute('aria-label', 'Open navigation');
+    navigation.classList.remove('is-open');
+  }
+
+  menuToggle?.addEventListener('click', () => {
+    if (!navigation) return;
+    const expanded = menuToggle.getAttribute('aria-expanded') === 'true';
+    menuToggle.setAttribute('aria-expanded', String(!expanded));
+    menuToggle.setAttribute('aria-label', expanded ? 'Open navigation' : 'Close navigation');
+    navigation.classList.toggle('is-open', !expanded);
+  });
+
+  navigation?.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeNavigation));
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      const navigationWasOpen = menuToggle?.getAttribute('aria-expanded') === 'true';
+      const servicesWasOpen = servicesMenu?.open;
+      if (servicesMenu) servicesMenu.open = false;
+      closeNavigation();
+      if (navigationWasOpen) menuToggle?.focus();
+      else if (servicesWasOpen) servicesMenu?.querySelector('summary')?.focus();
+    }
+  });
+
+  document.addEventListener('click', (event) => {
+    if (servicesMenu?.open && !servicesMenu.contains(event.target as Node)) {
+      servicesMenu.open = false;
+    }
+  });
+</script>

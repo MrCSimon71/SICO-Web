@@ -1,0 +1,173 @@
+---
+import { servicePillars } from '../data/services';
+
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
+---
+
+<form class="contact-form" id="inquiry-form" novalidate>
+  <div class="contact-form-heading">
+    <h2>Tell Us About Your Project.</h2>
+    <p>Let's start with a little information about you and what you have in mind.</p>
+  </div>
+  <div class="form-grid">
+    <div class="form-field form-field-full">
+      <label for="full-name">Full Name <span class="required-mark" aria-hidden="true">*</span></label>
+      <input id="full-name" name="name" type="text" autocomplete="name" maxlength="120" required />
+    </div>
+    <div class="form-field">
+      <label for="email">Email Address <span class="required-mark" aria-hidden="true">*</span></label>
+      <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required />
+    </div>
+    <div class="form-field">
+      <label for="phone">Phone Number</label>
+      <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40" />
+    </div>
+    <div class="form-field form-field-full">
+      <label for="company">Company Name</label>
+      <input id="company" name="company" type="text" autocomplete="organization" maxlength="160" />
+    </div>
+    <div class="form-field form-field-full">
+      <label for="interest">Area of Interest <span class="required-mark" aria-hidden="true">*</span></label>
+      <select id="interest" name="interest" required>
+        <option value="" selected disabled>Select an area of interest</option>
+        {servicePillars.map((pillar) => (
+          <optgroup label={pillar.category}>
+            {pillar.services.map((service) => <option value={service.name}>{service.name}</option>)}
+          </optgroup>
+        ))}
+        <option value="General Inquiry">General Inquiry</option>
+        <option value="Not Sure — Let's Discuss">Not Sure — Let's Discuss</option>
+      </select>
+    </div>
+    <div class="form-field form-field-full">
+      <label for="message">How Can We Help? <span class="required-mark" aria-hidden="true">*</span></label>
+      <textarea
+        id="message"
+        name="message"
+        maxlength="5000"
+        placeholder="Tell us what you're building, solving or exploring..."
+        required
+      ></textarea>
+    </div>
+  </div>
+  <p class="required-note">* Required fields</p>
+  {siteKey && (
+    <div class="turnstile-slot">
+      <div class="cf-turnstile" data-sitekey={siteKey} data-theme="light"></div>
+    </div>
+  )}
+  <button class="button button-red" type="submit">Send Inquiry <span aria-hidden="true">→</span></button>
+  <p class="form-status" role="status" aria-live="polite" aria-atomic="true"></p>
+  <p class="privacy-note">By submitting this form, you acknowledge our <a href="/privacy/">Privacy Policy</a>.</p>
+</form>
+
+{siteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>}
+
+<script>
+  interface TurnstileApi {
+    render: (container: HTMLElement, options: {
+      sitekey: string;
+      callback: (token: string) => void;
+      'expired-callback': () => void;
+      'error-callback': () => void;
+    }) => string;
+    reset: (widgetId?: string) => void;
+    getResponse: (widgetId?: string) => string;
+  }
+
+  declare global {
+    interface Window {
+      turnstile?: TurnstileApi;
+    }
+  }
+
+  const form = document.querySelector<HTMLFormElement>('#inquiry-form');
+  const status = form?.querySelector<HTMLElement>('.form-status');
+  const submitButton = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+  const turnstileContainer = form?.querySelector<HTMLElement>('.cf-turnstile');
+  const turnstileKey = turnstileContainer?.dataset.sitekey;
+  let turnstileToken = '';
+  let widgetId: string | undefined;
+
+  function setStatus(message: string, state: 'success' | 'error' | '') {
+    if (!status) return;
+    status.textContent = message;
+    if (state) status.dataset.state = state;
+    else delete status.dataset.state;
+  }
+
+  function initializeTurnstile() {
+    if (!window.turnstile || !turnstileContainer || !turnstileKey || widgetId) return;
+    widgetId = window.turnstile.render(turnstileContainer, {
+      sitekey: turnstileKey,
+      callback: (token) => {
+        turnstileToken = token;
+        if (status?.dataset.state === 'error') setStatus('', '');
+      },
+      'expired-callback': () => {
+        turnstileToken = '';
+      },
+      'error-callback': () => {
+        turnstileToken = '';
+        setStatus('The security check could not load. Please refresh the page and try again.', 'error');
+      },
+    });
+  }
+
+  if (turnstileKey) {
+    const turnstilePoll = window.setInterval(() => {
+      if (!window.turnstile) return;
+      window.clearInterval(turnstilePoll);
+      initializeTurnstile();
+    }, 100);
+    window.setTimeout(() => window.clearInterval(turnstilePoll), 15000);
+  }
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!form.reportValidity() || !submitButton) return;
+
+    if (turnstileKey && !turnstileToken) {
+      setStatus('Please complete the security check before sending your inquiry.', 'error');
+      turnstileContainer?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    const formData = new FormData(form);
+    const payload = Object.fromEntries(formData.entries());
+    payload.turnstileToken = turnstileToken;
+    turnstileToken = '';
+
+    submitButton.disabled = true;
+    submitButton.textContent = 'Sending...';
+    setStatus('Sending your inquiry...', '');
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const result = await response.json() as { message?: string };
+
+      if (!response.ok) {
+        setStatus(result.message ?? 'We could not send your inquiry. Please try again or email info@sicotechnologies.com.', 'error');
+        if (widgetId && window.turnstile) window.turnstile.reset(widgetId);
+        return;
+      }
+
+      form.reset();
+      if (widgetId && window.turnstile) window.turnstile.reset(widgetId);
+      setStatus(
+        "Thank you for reaching out! We've received your inquiry and look forward to exploring how we can help your business move forward.",
+        'success',
+      );
+    } catch {
+      setStatus('We could not send your inquiry. Please check your connection and try again, or email info@sicotechnologies.com.', 'error');
+      if (widgetId && window.turnstile) window.turnstile.reset(widgetId);
+    } finally {
+      submitButton.disabled = false;
+      submitButton.innerHTML = 'Send Inquiry <span aria-hidden="true">→</span>';
+    }
+  });
+</script>

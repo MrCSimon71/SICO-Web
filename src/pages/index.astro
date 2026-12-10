@@ -1,0 +1,211 @@
+---
+import BaseLayout from '../components/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { servicePillars } from '../data/services';
+
+const description =
+  'Innovative thinking. Better engineering. Tangible business results. Software engineering and technology consulting that moves your business forward.';
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'SICO Technologies',
+  url: 'https://sicotechnologies.com/',
+  logo: 'https://sicotechnologies.com/assets/branding/PNG/sico-symbol-color-600w.png',
+  email: 'info@sicotechnologies.com',
+  slogan: 'Think Beyond. Build Better.',
+  areaServed: 'Southern California, USA',
+  description:
+    'A boutique software engineering and technology consulting firm. Engineering Better Businesses.',
+};
+
+const audiences = [
+  {
+    name: 'Mid-Market Organizations',
+    description:
+      'Unlock greater value from your technology investments, strengthen operational capabilities and position your business for its next stage of growth.',
+  },
+  {
+    name: 'Startups & Emerging Companies',
+    description:
+      'Bring bold ideas to life, accelerate your journey to market and establish a technology foundation built for growth.',
+  },
+  {
+    name: 'Small & Midsize Businesses',
+    description:
+      'Make technology work harder for your business. Streamline operations, improve productivity and access engineering expertise aligned with your needs.',
+  },
+  {
+    name: 'Enterprise Organizations',
+    description:
+      'Extend your engineering capabilities, accelerate innovation and advance your strategic technology initiatives with specialized expertise.',
+  },
+];
+
+const differences = [
+  {
+    name: 'Business-Driven Innovation',
+    description:
+      'Your business objectives drive our technology decisions. We align innovation, technical expertise and engineering excellence with your ambitions to deliver measurable value and tangible business results.',
+  },
+  {
+    name: 'Human-Led. AI-Enabled.',
+    description:
+      'Experience the combination of human expertise and AI-enabled engineering — accelerating delivery, enhancing quality and maximizing your technology investment.',
+  },
+  {
+    name: 'Quality-First Mindset',
+    description:
+      'Quality is never an afterthought. Guided by our sQ4 methodology, we integrate a quality-first mindset into every stage of your engagement.',
+  },
+  {
+    name: 'Partnership Beyond Delivery',
+    description:
+      'We approach every engagement as a partnership, aligning our expertise with your ambitions and keeping your long-term business success in focus.',
+  },
+];
+
+const stages = [
+  {
+    name: 'Visualize',
+    description:
+      "Understand your business, envision what's possible and discover new ways to create business value.",
+  },
+  {
+    name: 'Plan',
+    description:
+      'Design innovative solutions and actionable strategies that transform your business vision into a blueprint for success.',
+  },
+  {
+    name: 'Create',
+    description:
+      'Transform your ideas into tangible solutions through engineering excellence, collaboration and innovation.',
+  },
+  {
+    name: 'Experience',
+    description:
+      'Experience tangible business results that empower your people, strengthen your operations and unlock new possibilities for growth.',
+  },
+];
+---
+
+<BaseLayout
+  title="SICO Technologies | Software Engineering & Technology Consulting"
+  description={description}
+  canonicalPath="/"
+  structuredData={organization}
+>
+  <section class="hero-home">
+    <div class="container hero-home-inner">
+      <div class="hero-home-copy">
+        <p class="eyebrow">Think Beyond. Build Better.</p>
+        <h1>
+          <span>Innovative Thinking.</span>
+          <span>Better Engineering.</span>
+          <span>Tangible Business Results.</span>
+        </h1>
+        <p>
+          We combine strategic technology expertise, software engineering and forward-thinking innovation to help
+          businesses operate smarter, compete stronger and grow with confidence.
+        </p>
+        <div class="hero-actions">
+          <a class="button button-red" href="/contact/">Build With Us <span aria-hidden="true">→</span></a>
+          <a class="button button-outline" href="/services/">Explore Our Services <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <img src="/assets/branding/SVG/sico-symbol-reverse.svg" alt="" width="542" height="365" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad home-pillars">
+    <div class="container">
+      <div class="section-intro">
+        <p class="eyebrow">What We Do</p>
+        <h2>Build. Advise. Elevate.</h2>
+        <p>Engineering expertise, strategic insight and continuous innovation — delivering tangible business results.</p>
+      </div>
+      <div class="pillar-card-grid">
+        {servicePillars.map((pillar) => (
+          <article class="pillar-card">
+            <div class="pillar-card-icon"><Icon name={pillar.id} size={24} /></div>
+            <h3>{pillar.name}</h3>
+            <p>{pillar.tagline}</p>
+            <a class="text-link" href={`/services/#${pillar.id}`}>
+              Learn More <span aria-hidden="true">→</span>
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad serve-section">
+    <div class="container">
+      <div class="section-intro">
+        <p class="eyebrow">Who We Serve</p>
+        <h2>Any Stage. Any Scale. One Standard.</h2>
+        <p>A tailored approach to your size, roadmap, and business goals — delivered with innovation, engineering excellence, and a quality-first mindset.</p>
+      </div>
+      <div class="serve-grid">
+        {audiences.map((audience) => (
+          <article class="serve-card">
+            <h3>{audience.name}</h3>
+            <p>{audience.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad difference-section">
+    <div class="container">
+      <div class="section-intro">
+        <p class="eyebrow">The SICO Difference</p>
+        <h2>Engineering Better Businesses.</h2>
+        <p>What sets us apart isn't simply what we deliver, but how we think, how we build and how we engage with your business.</p>
+      </div>
+      <div class="difference-grid">
+        {differences.map((difference) => (
+          <article class="difference-card">
+            <h3>{difference.name}</h3>
+            <p>{difference.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad approach-section">
+    <div class="container">
+      <div class="section-intro">
+        <p class="eyebrow">Our Approach — sQ4</p>
+        <h2>Envision the possibilities. Experience the results.</h2>
+        <p>sQ4 is our quality-driven, collaborative and iterative methodology for transforming business opportunities into tangible results through four interconnected stages.</p>
+      </div>
+
+      <div class="sq4-diagram" role="img" aria-label="sQ4 methodology: Visualize, Plan, Create, Experience. Quality is the guiding principle at every stage.">
+        {stages.map((stage) => (
+          <div class="sq4-stage">
+            <strong>{stage.name}</strong>
+            <span>Quality first</span>
+          </div>
+        ))}
+      </div>
+
+      <div class="home-approach-stages">
+        {stages.map((stage) => (
+          <article>
+            <h3>{stage.name}</h3>
+            <p>{stage.description}</p>
+          </article>
+        ))}
+      </div>
+
+      <div class="sq4-quality">
+        <h3>Quality First. At Every Stage.</h3>
+        <p>Quality First is the guiding principle of sQ4. It shapes how we think, design, engineer and deliver, with an unwavering commitment to excellence.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

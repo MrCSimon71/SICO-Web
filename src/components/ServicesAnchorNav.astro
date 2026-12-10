@@ -1,0 +1,42 @@
+---
+import Icon from './Icon.astro';
+import { servicePillars } from '../data/services';
+---
+
+<nav class="services-anchor-nav" aria-label="Service categories">
+  <div class="container services-anchor-inner">
+    {servicePillars.map((pillar) => (
+      <a href={`#${pillar.id}`} data-pillar={pillar.id}>
+        <Icon name={pillar.id} size={20} />
+        <span>{pillar.name}</span>
+      </a>
+    ))}
+  </div>
+</nav>
+
+<script>
+  const sections = [...document.querySelectorAll<HTMLElement>('.service-pillar-section')];
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.services-anchor-nav a')];
+
+  links[0]?.classList.add('is-active');
+  links[0]?.setAttribute('aria-current', 'location');
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (!visible) return;
+        links.forEach((link) => {
+          const active = link.dataset.pillar === visible.target.id;
+          link.classList.toggle('is-active', active);
+          if (active) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      },
+      { rootMargin: '-150px 0px -58% 0px', threshold: [0, 0.15, 0.4] },
+    );
+    sections.forEach((section) => observer.observe(section));
+  }
+</script>
