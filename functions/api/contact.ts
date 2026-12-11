@@ -21,6 +21,8 @@ type ContactEnvironment = {
   MOCK_CONTACT_DELIVERY?: string;
   RESEND_API_KEY?: string;
   TURNSTILE_SECRET_KEY?: string;
+  PUSHOVER_TOKEN?: string;
+  PUSHOVER_USER?: string;
 };
 
 type Inquiry = {
@@ -227,6 +229,26 @@ export async function onRequestPost(context: {
     return jsonResponse({
       message: 'We could not send your inquiry right now. Please try again or email info@sicotechnologies.com.',
     }, 502);
+  }
+
+  if (env.PUSHOVER_TOKEN && env.PUSHOVER_USER) {
+    try {
+      await fetch('https://pushover.net', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          token: env.PUSHOVER_TOKEN,
+          user: env.PUSHOVER_USER,
+          title: 'SICO Technologies — New Inquiry',
+          message: text.slice(0, 1024), // Pushover limits messages to 1024 characters
+          sound: 'pushover', // Optional: e.g., 'cashregister', 'cosmic', 'magic'
+        }),
+      });
+    } catch {
+      // Silently ignore Pushover errors since the email already succeeded
+    }
   }
 
   return jsonResponse({
