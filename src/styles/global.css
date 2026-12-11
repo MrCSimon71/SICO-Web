@@ -709,7 +709,13 @@ textarea {
 
 .hero-home {
   color: #fff;
-  background: var(--color-ink);
+  background-color: var(--color-ink);
+  background-image:
+    linear-gradient(90deg, rgb(9 12 16 / 96%) 0%, rgb(9 12 16 / 84%) 36%, rgb(9 12 16 / 22%) 100%),
+    url("/assets/images/software-engineering-collaboration.webp");
+  background-position: center, center 28%;
+  background-size: cover, cover;
+  background-repeat: no-repeat;
 }
 
 .hero-home-inner {
@@ -756,17 +762,6 @@ textarea {
   flex-wrap: wrap;
   gap: 13px;
   margin-top: 30px;
-}
-
-.hero-visual {
-  min-width: 0;
-}
-
-.hero-visual img {
-  width: 100%;
-  height: auto;
-  border-radius: 5px;
-  filter: drop-shadow(0 0 48px rgb(255 255 255 / 12%));
 }
 
 .home-pillars {
@@ -1543,8 +1538,15 @@ textarea {
   .hero-home-inner {
     min-height: 0;
     grid-template-columns: 1fr;
-    gap: 26px;
+    gap: 0;
     padding-block: 58px 44px;
+  }
+
+  .hero-home {
+    background-image:
+      linear-gradient(180deg, rgb(9 12 16 / 55%), rgb(9 12 16 / 68%)),
+      url("/assets/images/software-engineering-collaboration.webp");
+    background-position: center, 68% 28%;
   }
 
   .hero-home h1 {
@@ -1553,16 +1555,6 @@ textarea {
 
   .hero-home h1 span {
     white-space: normal;
-  }
-
-  .hero-visual {
-    width: 100%;
-    max-width: 760px;
-    margin-inline: auto;
-  }
-
-  .hero-visual img {
-    filter: drop-shadow(0 0 32px rgb(255 255 255 / 10%));
   }
 
   .serve-grid {
