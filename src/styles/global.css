@@ -413,6 +413,24 @@ textarea {
   background: var(--color-ink);
 }
 
+.about-page-hero {
+  background-color: var(--color-ink);
+  background-image:
+    linear-gradient(90deg, rgb(9 12 16 / 70%) 0%, rgb(9 12 16 / 50%) 52%, rgb(9 12 16 / 30%) 100%),
+    url("/assets/images/about-us.png");
+  background-position: center, center 45%;
+  background-size: cover;
+}
+
+.contact-page-hero {
+  background-color: var(--color-ink);
+  background-image:
+    linear-gradient(90deg, rgb(9 12 16 / 88%) 0%, rgb(9 12 16 / 78%) 52%, rgb(9 12 16 / 60%) 100%),
+    url("/assets/images/contact-us.webp");
+  background-position: center, center 45%;
+  background-size: cover;
+}
+
 .page-hero-inner {
   max-width: var(--container);
 }
@@ -630,6 +648,12 @@ textarea {
 
 .services-page-hero {
   padding-block: 62px 66px;
+  background-color: var(--color-ink);
+  background-image:
+    linear-gradient(90deg, rgb(9 12 16 / 95%) 0%, rgb(9 12 16 / 88%) 52%, rgb(9 12 16 / 75%) 100%),
+    url("/assets/images/our-services.jpg");
+  background-position: center, center 45%;
+  background-size: cover;
 }
 
 .services-page-hero h1 {

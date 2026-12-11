@@ -1,33 +1,34 @@
 ---
-import BaseLayout from '../components/BaseLayout.astro';
-import Icon from '../components/Icon.astro';
-import PageHero from '../components/PageHero.astro';
+import BaseLayout from "../components/BaseLayout.astro";
+import Icon from "../components/Icon.astro";
+import PageHero from "../components/PageHero.astro";
 
 const description =
-  'A boutique software engineering and technology consulting firm committed to innovation, engineering excellence and delivering tangible business results.';
+  "A boutique software engineering and technology consulting firm committed to innovation, engineering excellence and delivering tangible business results.";
 const values = [
   {
-    name: 'Innovation',
-    icon: 'lightbulb',
+    name: "Innovation",
+    icon: "lightbulb",
     description:
-      'We embrace curiosity, challenge conventional thinking and explore new possibilities to create better solutions.',
+      "We embrace curiosity, challenge conventional thinking and explore new possibilities to create better solutions.",
   },
   {
-    name: 'Quality',
-    icon: 'shield-check',
-    description: 'We make quality a priority in everything we do. Excellence is our standard, not an aspiration.',
+    name: "Quality",
+    icon: "shield-check",
+    description:
+      "We make quality a priority in everything we do. Excellence is our standard, not an aspiration.",
   },
   {
-    name: 'Collaboration',
-    icon: 'handshake',
+    name: "Collaboration",
+    icon: "handshake",
     description:
-      'We believe the best solutions emerge through open communication, shared knowledge, mutual trust and genuine partnership.',
+      "We believe the best solutions emerge through open communication, shared knowledge, mutual trust and genuine partnership.",
   },
   {
-    name: 'Client Success',
-    icon: 'target',
+    name: "Client Success",
+    icon: "target",
     description:
-      'We measure our success by the success of our clients. Their ambitions become our shared objectives.',
+      "We measure our success by the success of our clients. Their ambitions become our shared objectives.",
   },
 ] as const;
 ---
@@ -38,6 +39,7 @@ const values = [
   canonicalPath="/about/"
 >
   <PageHero
+    className="about-page-hero"
     eyebrow="About Us"
     title="Engineering Better Businesses."
     description="A boutique software engineering and technology consulting firm committed to innovation, engineering excellence and delivering tangible business results."
@@ -50,20 +52,24 @@ const values = [
     </div>
     <div class="about-story-copy">
       <p>
-        Established in October 2000, SICO Technologies was born out of a passion for technology innovation and a
-        desire to help businesses achieve more through technology. Our purpose was simple: help organizations
-        leverage technology to improve how they operate, compete and grow.
+        Established in October 2000, SICO Technologies was born out of a passion
+        for technology innovation and a desire to help businesses achieve more
+        through technology. Our purpose was simple: help organizations leverage
+        technology to improve how they operate, compete and grow.
       </p>
       <p>
-        Over the years, technology has evolved, creating new possibilities for businesses of every size. Decades of
-        professional experience across software engineering, technology consulting and engineering leadership have
-        further shaped our perspective on how technology can create meaningful business value.
+        Over the years, technology has evolved, creating new possibilities for
+        businesses of every size. Decades of professional experience across
+        software engineering, technology consulting and engineering leadership
+        have further shaped our perspective on how technology can create
+        meaningful business value.
       </p>
       <p>
-        Today, SICO Technologies embraces a new era of innovation with the same passion and purpose that inspired its
-        creation. Combining technical expertise, engineering excellence and AI-enabled capabilities, we remain
-        committed to helping businesses think beyond today's challenges, build better solutions and achieve tangible
-        business results.
+        Today, SICO Technologies embraces a new era of innovation with the same
+        passion and purpose that inspired its creation. Combining technical
+        expertise, engineering excellence and AI-enabled capabilities, we remain
+        committed to helping businesses think beyond today's challenges, build
+        better solutions and achieve tangible business results.
       </p>
     </div>
   </section>
@@ -77,12 +83,20 @@ const values = [
         <article class="mission-card">
           <Icon name="target" size={27} />
           <h3>Our Mission</h3>
-          <p>To help businesses achieve more through technology innovation, engineering excellence and collaborative partnerships that deliver tangible business results.</p>
+          <p>
+            To help businesses achieve more through technology innovation,
+            engineering excellence and collaborative partnerships that deliver
+            tangible business results.
+          </p>
         </article>
         <article class="mission-card">
           <Icon name="telescope" size={27} />
           <h3>Our Vision</h3>
-          <p>To be a trusted technology partner recognized for innovative thinking, building better solutions and delivering tangible business results.</p>
+          <p>
+            To be a trusted technology partner recognized for innovative
+            thinking, building better solutions and delivering tangible business
+            results.
+          </p>
         </article>
       </div>
     </div>
@@ -93,7 +107,10 @@ const values = [
       <div class="section-intro">
         <h2>Our Core Values</h2>
       </div>
-      <p class="values-intro">Our commitment to innovation, engineering excellence and delivering tangible business results is grounded in four core values.</p>
+      <p class="values-intro">
+        Our commitment to innovation, engineering excellence and delivering
+        tangible business results is grounded in four core values.
+      </p>
       <div class="values-grid">
         {values.map((value) => (
           <article class="value-card">
