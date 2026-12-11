@@ -365,7 +365,7 @@ textarea {
 .eyebrow {
   margin: 0 0 14px;
   color: var(--color-crimson);
-  font-size: 16px;
+  font-size: 20px;
   font-weight: 600;
   letter-spacing: 1.75px;
   line-height: 1.5;
@@ -845,7 +845,7 @@ textarea {
 }
 
 .text-link:hover {
-  text-decoration: underline;
+  text-decoration: none;
   text-underline-offset: 4px;
 }
 
@@ -1151,95 +1151,6 @@ textarea {
   line-height: 1.65;
 }
 
-@media (max-width: 1100px) {
-  .approach-section {
-    padding-block: 88px 78px;
-  }
-
-  .approach-title {
-    font-size: clamp(40px, 5.3vw, 58px);
-  }
-
-  .sq4-stages {
-    --sq4-circle-overlap: 0px;
-
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 32px 24px;
-    margin-block: 44px 48px;
-  }
-
-  .sq4-stage {
-    width: min(100%, 350px);
-    height: auto;
-    margin-left: 0;
-    justify-self: center;
-  }
-}
-
-@media (max-width: 680px) {
-  .approach-section {
-    padding-block: 60px 64px;
-  }
-
-  .approach-kicker {
-    gap: 12px;
-    margin-bottom: 12px;
-  }
-
-  .approach-kicker::before,
-  .approach-kicker::after {
-    width: 28px;
-  }
-
-  .approach-title {
-    font-size: clamp(34px, 9vw, 40px);
-  }
-
-  .approach-subtitle {
-    margin-top: 12px;
-    font-size: 22px;
-  }
-
-  .approach-description {
-    margin-top: 12px;
-    font-size: 14px;
-  }
-
-  .sq4-stages {
-    grid-template-columns: 1fr;
-    gap: 22px;
-    margin-block: 34px 40px;
-  }
-
-  .sq4-stage {
-    width: min(100%, 320px);
-    padding: 28px;
-  }
-
-  .sq4-stage h3 {
-    font-size: 26px;
-  }
-
-  .sq4-stage p {
-    font-size: 14px;
-  }
-
-  .sq4-quality-title {
-    gap: 12px;
-  }
-
-  .sq4-quality h3 {
-    font-size: clamp(16px, 5vw, 19px);
-    letter-spacing: 0.05em;
-  }
-
-  .sq4-quality p {
-    margin-top: 10px;
-    font-size: 14px;
-  }
-}
-
 .about-story {
   display: grid;
   grid-template-columns: 0.75fr 1.25fr;
@@ -1520,6 +1431,95 @@ textarea {
 
 .legal-content ul {
   padding-left: 22px;
+}
+
+@media (max-width: 1100px) {
+  .approach-section {
+    padding-block: 88px 78px;
+  }
+
+  .approach-title {
+    font-size: clamp(40px, 5.3vw, 58px);
+  }
+
+  .sq4-stages {
+    --sq4-circle-overlap: 0px;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 24px;
+    margin-block: 44px 48px;
+  }
+
+  .sq4-stage {
+    width: min(100%, 350px);
+    height: auto;
+    margin-left: 0;
+    justify-self: center;
+  }
+}
+
+@media (max-width: 680px) {
+  .approach-section {
+    padding-block: 60px 64px;
+  }
+
+  .approach-kicker {
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .approach-kicker::before,
+  .approach-kicker::after {
+    width: 28px;
+  }
+
+  .approach-title {
+    font-size: clamp(34px, 9vw, 40px);
+  }
+
+  .approach-subtitle {
+    margin-top: 12px;
+    font-size: 22px;
+  }
+
+  .approach-description {
+    margin-top: 12px;
+    font-size: 14px;
+  }
+
+  .sq4-stages {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    margin-block: 34px 40px;
+  }
+
+  .sq4-stage {
+    width: min(100%, 320px);
+    padding: 28px;
+  }
+
+  .sq4-stage h3 {
+    font-size: 26px;
+  }
+
+  .sq4-stage p {
+    font-size: 14px;
+  }
+
+  .sq4-quality-title {
+    gap: 12px;
+  }
+
+  .sq4-quality h3 {
+    font-size: clamp(16px, 5vw, 19px);
+    letter-spacing: 0.05em;
+  }
+
+  .sq4-quality p {
+    margin-top: 10px;
+    font-size: 14px;
+  }
 }
 
 @media (max-width: 900px) {
@@ -1813,7 +1813,7 @@ textarea {
   }
 
   .hero-home h1 {
-    font-size: clamp(40px, 10.5vw, 48px);
+    font-size: clamp(1.75rem, calc(10.5vw - 0.3125rem), 3rem);
   }
 
   .hero-home-copy>p:not(.eyebrow) {

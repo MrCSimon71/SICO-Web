@@ -17,7 +17,7 @@ export const servicePillars: ServicePillar[] = [
     id: 'build',
     name: 'BUILD',
     category: 'Software Engineering',
-    tagline: 'Built to perform. Engineered for growth.',
+    tagline: 'Custom software and modern platforms built to move your business forward.',
     introduction:
       'Technology should do more than support your business. It should move it forward. We engineer software solutions that improve operational efficiency, maximize technology investments, unlock new revenue opportunities and position businesses for sustainable growth.',
     services: [
@@ -67,7 +67,7 @@ export const servicePillars: ServicePillar[] = [
     id: 'advise',
     name: 'ADVISE',
     category: 'Technology Consulting',
-    tagline: 'Discovering possibilities that move your business forward.',
+    tagline: 'Delivering strategic insight and clear roadmaps to turn complex decisions into action.',
     introduction:
       "We help businesses think beyond today's challenges and envision what's possible tomorrow. Through strategic guidance and technology expertise, we empower organizations to embrace innovation, maximize their investments and position themselves for sustainable growth.",
     services: [
@@ -97,7 +97,7 @@ export const servicePillars: ServicePillar[] = [
     id: 'elevate',
     name: 'ELEVATE',
     category: 'Engineering Excellence',
-    tagline: 'Elevating engineering teams to deliver faster, smarter, and at scale.',
+    tagline: 'Elevating engineering teams and leaders with modern practices to deliver at scale.',
     introduction:
       'The future of software engineering demands more than traditional approaches. We help organizations evolve their engineering practices, embrace emerging technologies and transform their software delivery capabilities to drive innovation, improve quality and maximize engineering investments.',
     services: [

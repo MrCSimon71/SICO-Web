@@ -14,7 +14,7 @@ Status: approved launch baseline, December 10, 2026. Implement the exact approve
 Use the following order and exact copy. The labels BUILD, ADVISE, ELEVATE map to the respective pillars. Technology-agnostic descriptions; no technology badges or restrictive catalogs.
 
 ### BUILD — Software Engineering
-**Built to perform. Engineered for growth.**
+**Custom software and modern platforms built to move your business forward.**
 
 Technology should do more than support your business. It should move it forward. We engineer software solutions that improve operational efficiency, maximize technology investments, unlock new revenue opportunities and position businesses for sustainable growth.
 
@@ -30,7 +30,7 @@ Technology should do more than support your business. It should move it forward.
 Business Productivity Solutions may naturally mention Google Workspace, Google Apps Script, Microsoft 365 and Power Platform; preserve the approved description, with supporting sentence proposed for review only: “We help businesses extend the value of platforms such as Google Workspace and Microsoft 365 through automation and custom solutions using tools such as Google Apps Script and Microsoft Power Platform.” Do not imply exclusivity.
 
 ### ADVISE — Technology Consulting
-**Discovering possibilities that move your business forward.**
+**Delivering strategic insight and clear roadmaps to turn complex decisions into action.**
 
 We help businesses think beyond today's challenges and envision what's possible tomorrow. Through strategic guidance and technology expertise, we empower organizations to embrace innovation, maximize their investments and position themselves for sustainable growth.
 
@@ -40,7 +40,7 @@ We help businesses think beyond today's challenges and envision what's possible 
 4. **Technology Assessments & Advisory** — Gain clarity and confidence in your technology decisions. Identify risks, uncover opportunities and establish actionable technology roadmaps aligned with your business ambitions.
 
 ### ELEVATE — Engineering Excellence
-**Elevating engineering teams to deliver faster, smarter, and at scale.**
+**Elevating engineering teams and leaders with modern practices to deliver at scale.**
 
 The future of software engineering demands more than traditional approaches. We help organizations evolve their engineering practices, embrace emerging technologies and transform their software delivery capabilities to drive innovation, improve quality and maximize engineering investments.
 
@@ -82,14 +82,14 @@ Primary CTA Build With Us → /contact. Secondary Explore Our Services → /serv
 ### What We Do
 Headline: Build. Advise. Elevate.
 
-Engineering expertise, strategic insight and continuous innovation — delivering tangible business results.
+Everything you need to plan, build, and scale with confidence—combining deep technical expertise, practical strategy, and modern practices to deliver real business outcomes.
 
 Three pillar cards, use names, icons and taglines in section 2; Learn More links to corresponding Services anchors.
 
 ### Who We Serve
 Headline: Any Stage. Any Scale. One Standard.
 
-A tailored approach to your size, roadmap, and business goals — delivered with innovation, engineering excellence, and a quality-first mindset.
+A tailored approach to your size, roadmap, and business goals—delivered with modern engineering practices, actionable strategy, and a commitment to real results.
 
 - **Mid-Market Organizations** — Unlock greater value from your technology investments, strengthen operational capabilities and position your business for its next stage of growth.
 - **Startups & Emerging Companies** — Bring bold ideas to life, accelerate your journey to market and establish a technology foundation built for growth.
@@ -99,12 +99,12 @@ A tailored approach to your size, roadmap, and business goals — delivered with
 ### The SICO Difference
 Headline: Engineering Better Businesses.
 
-What sets us apart isn't simply what we deliver, but how we think, how we build and how we engage with your business.
+It’s not just what we deliver—it’s how we think, how we build, and how we partner with your business to power your success.
 
-- **Business-Driven Innovation** — Your business objectives drive our technology decisions. We align innovation, technical expertise and engineering excellence with your ambitions to deliver measurable value and tangible business results.
-- **Human-Led. AI-Enabled.** — Experience the combination of human expertise and AI-enabled engineering — accelerating delivery, enhancing quality and maximizing your technology investment.
-- **Quality-First Mindset** — Quality is never an afterthought. Guided by our sQ4 methodology, we integrate a quality-first mindset into every stage of your engagement.
-- **Partnership Beyond Delivery** — We approach every engagement as a partnership, aligning our expertise with your ambitions and keeping your long-term business success in focus.
+- **Business-Driven Innovation** — Every technology decision starts with your business goals. We connect modern engineering with clear priorities to drive measurable results.
+- **Human-Led. AI-Enabled.** — We combine human expertise with AI-enabled engineering to accelerate delivery, elevate quality, and maximize your technology investment.
+- **Quality-First Mindset** — Quality is never an afterthought. Guided by our sQ4 methodology, we build high standards into every stage of delivery.
+- **Partnership Beyond Delivery** — We treat every engagement as a true partnership—aligning our expertise with your roadmap and staying invested in your long-term success.
 
 ### Our Approach — sQ4
 Headline: Envision the possibilities. Experience the results.
@@ -120,7 +120,7 @@ Four horizontally overlapping circles, adjacent overlap only: Visualize (charcoa
 
 **Quality First. At Every Stage.**
 
-Quality First is the guiding principle of sQ4. It shapes how we think, design, engineer and deliver, with an unwavering commitment to excellence.
+Quality is the foundation of sQ4—guiding how we visualize opportunities, plan solutions, build with intent, and deliver lasting results.
 
 ## 5. Services (D6)
 Compact dark hero, eyebrow OUR SERVICES, headline Build. Advise. Elevate., supporting exact What We Do intro above. Sticky scroll-aware anchor navigation below global header; three icons and pillar labels; active red text/underline on white, hover gray #F5F5F5 and red text/underline; 200ms ease-in-out; clickable entire item; focus visible; smooth anchor scrolling with offset; compact mobile layout. Stops sticking at closing CTA. Render all 14 capabilities, no accordion. Each pillar white background, cards #F5F5F5, two columns desktop, one mobile, equal heights per row, consistent padding/radius; Build four rows, Advise two, Elevate one. Full viewport edge-to-edge dashed #D0D0D0 0.5px divider, no side margins. Reuse global CTA.
