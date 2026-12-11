@@ -31,6 +31,9 @@ npm run build
 The build produces the static site in `dist/`; Cloudflare Pages Functions are
 in `functions/`.
 
+Production Cloudflare builds display a version containing the build date in
+Pacific time and the first seven characters of the commit SHA, when available.
+
 ## Contact service configuration
 
 The existing Cloudflare Pages project is `sico-web`; its production domain,

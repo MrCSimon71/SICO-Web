@@ -1,6 +1,6 @@
 ---
-import Icon from './Icon.astro';
-import { servicePillars } from '../data/services';
+import Icon from "./Icon.astro";
+import { servicePillars } from "../data/services";
 const year = new Date().getFullYear();
 ---
 
@@ -8,32 +8,59 @@ const year = new Date().getFullYear();
   <div class="container footer-main">
     <div class="footer-brand">
       <a href="/" aria-label="SICO Technologies home">
-        <img src="/assets/branding/SVG/sico-horizontal-tagline-reverse.svg" alt="SiCO Technologies — Think Beyond. Build Better." />
+        <img
+          src="/assets/branding/SVG/sico-horizontal-tagline-reverse.svg"
+          alt="SiCO Technologies — Think Beyond. Build Better."
+        />
       </a>
-      <p>Software Engineering &amp;<br />Technology Consulting</p>
+      <p>
+        Software Engineering &amp;
+        <br />
+        Technology Consulting
+      </p>
     </div>
     <div class="footer-column">
       <h2>Services</h2>
       <ul>
         {servicePillars.map((pillar) => (
-          <li><a href={`/services/#${pillar.id}`}>{pillar.category}</a></li>
+          <li>
+            <a href={`/services/#${pillar.id}`}>{pillar.category}</a>
+          </li>
         ))}
       </ul>
     </div>
     <div class="footer-column">
       <h2>Company</h2>
-      <ul><li><a href="/about/">About Us</a></li></ul>
+      <ul>
+        <li>
+          <a href="/about/">About Us</a>
+        </li>
+      </ul>
     </div>
     <div class="footer-column footer-connect">
       <h2>Connect</h2>
       <ul>
-        <li><a href="mailto:info@sicotechnologies.com"><Icon name="mail" size={18} /> info@sicotechnologies.com</a></li>
-        <li><span><Icon name="map-pin" size={18} /> Southern California, USA</span></li>
+        <li>
+          <a href="mailto:info@sicotechnologies.com">
+            <Icon name="mail" size={18} /> info@sicotechnologies.com
+          </a>
+        </li>
+        <li>
+          <span>
+            <Icon name="map-pin" size={18} /> Southern California, USA
+          </span>
+        </li>
       </ul>
     </div>
   </div>
   <div class="container footer-bottom">
-    <span>© {year} SICO Technologies. All rights reserved.</span>
-    <div><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Use</a></div>
+    <span>
+      © {year} SICO Technologies. All rights reserved.{" "}
+      {__APP_VERSION__ ? ` - v${__APP_VERSION__}` : ""}
+    </span>
+    <div>
+      <a href="/privacy/">Privacy Policy</a>
+      <a href="/terms/">Terms of Use</a>
+    </div>
   </div>
 </footer>
