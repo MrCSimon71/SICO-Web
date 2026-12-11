@@ -31,19 +31,27 @@ npm run build
 The build produces the static site in `dist/`; Cloudflare Pages Functions are
 in `functions/`.
 
-Production Cloudflare builds display a version containing the build date in
-Pacific time and the first seven characters of the commit SHA, when available.
+Production builds display a version containing the build date in Pacific time
+and the first seven characters of the commit SHA, when available. The GitHub
+Actions build sets the Cloudflare CI metadata used to generate this version.
 
 ## Contact service configuration
 
-The existing Cloudflare Pages project is `sico-web`; its production domain,
-automatic `master` deployments, and `www` redirect are configured in Cloudflare.
+The production workflow in `.github/workflows/deploy-website.yml` builds and
+deploys `master` to the existing Cloudflare Pages project `sico-web`. The
+project's production domain and `www` redirect remain configured in Cloudflare.
+Cloudflare's native automatic deployments are still enabled, so a `master` push
+can currently start both deployment paths. Complete the Cloudflare cutover
+separately after authorizing and verifying the GitHub Actions deployment.
+
 Use these exact production variable names:
 
 - `PUBLIC_TURNSTILE_SITE_KEY` is consumed during the static build.
 - `TURNSTILE_SECRET_KEY` and `RESEND_API_KEY` are consumed by the Pages Function.
 
-Keep production values in Cloudflare and do not add them to the repository.
+Set `PUBLIC_TURNSTILE_SITE_KEY` and `PUBLIC_WEBSITE_ENVIRONMENT` as GitHub
+repository variables for the Actions build. Keep runtime secrets in Cloudflare;
+do not copy them to GitHub.
 `MOCK_CONTACT_DELIVERY` is only for local Pages preview and must not be enabled
 in production. The sample values in `.env.example` are intentionally empty.
 Do not recreate the existing Cloudflare resources or change DNS records. A
