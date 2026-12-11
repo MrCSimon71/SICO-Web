@@ -231,24 +231,46 @@ export async function onRequestPost(context: {
     }, 502);
   }
 
+
   if (env.PUSHOVER_TOKEN && env.PUSHOVER_USER) {
     try {
-      await fetch('https://pushover.net', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          token: env.PUSHOVER_TOKEN,
-          user: env.PUSHOVER_USER,
-          title: 'SICO Technologies — New Inquiry',
-          message: text.slice(0, 1024), // Pushover limits messages to 1024 characters
-          sound: 'pushover', // Optional: e.g., 'cashregister', 'cosmic', 'magic'
-        }),
+      const pushoverResponse = await fetch(
+        'https://api.pushover.net/1/messages.json',
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            token: env.PUSHOVER_TOKEN,
+            user: env.PUSHOVER_USER,
+            title: 'SICO Technologies — New Inquiry',
+            message: text.slice(0, 1024),
+            sound: 'pushover',
+          }),
+        }
+      );
+
+      if (!pushoverResponse.ok) {
+        console.error('[Pushover] Notification failed', {
+          status: pushoverResponse.status,
+          statusText: pushoverResponse.statusText,
+        });
+      } else {
+        console.info('[Pushover] Notification accepted');
+      }
+    } catch (error) {
+      console.error('[Pushover] Request failed', {
+        message: error instanceof Error
+          ? error.message
+          : 'Unknown error',
       });
-    } catch {
-      // Silently ignore Pushover errors since the email already succeeded
     }
+  } else {
+    console.warn('[Pushover] Configuration missing', {
+      tokenConfigured: Boolean(env.PUSHOVER_TOKEN),
+      userConfigured: Boolean(env.PUSHOVER_USER),
+    });
   }
 
   return jsonResponse({
