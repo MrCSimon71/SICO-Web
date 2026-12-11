@@ -850,7 +850,13 @@ textarea {
 
 .serve-section {
   color: #fff;
-  background: var(--color-ink);
+  background-color: var(--color-ink);
+  background-image:
+    linear-gradient(rgb(10 13 18 / 76%), rgb(10 13 18 / 84%)),
+    url("/assets/images/who-we-serve.jpg");
+  background-position: center, center 45%;
+  background-size: cover, cover;
+  background-repeat: no-repeat;
 }
 
 .serve-section .section-intro {
@@ -1547,6 +1553,12 @@ textarea {
       linear-gradient(180deg, rgb(9 12 16 / 55%), rgb(9 12 16 / 68%)),
       url("/assets/images/software-engineering-collaboration.webp");
     background-position: center, 68% 28%;
+  }
+
+  .serve-section {
+    background-image:
+      linear-gradient(rgb(10 13 18 / 68%), rgb(10 13 18 / 78%)),
+      url("/assets/images/who-we-serve.jpg");
   }
 
   .hero-home h1 {
