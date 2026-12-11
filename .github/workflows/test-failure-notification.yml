@@ -1,0 +1,16 @@
+name: SICO Website - Failure Notification Test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-failure:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Simulate deployment failure
+        run: |
+          echo "::error::Intentional deployment failure for notification validation"
+          exit 1
