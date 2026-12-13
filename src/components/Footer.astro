@@ -2,6 +2,9 @@
 import Icon from "./Icon.astro";
 import { servicePillars } from "../data/services";
 const year = new Date().getFullYear();
+const labsUrl = import.meta.env.DEV
+  ? "http://localhost:4323/"
+  : "https://labs.sicotechnologies.com/?utm_source=sico_technologies&utm_medium=referral&utm_campaign=cross_site_navigation&utm_content=footer_nav";
 ---
 
 <footer class="site-footer">
@@ -34,6 +37,11 @@ const year = new Date().getFullYear();
       <ul>
         <li>
           <a href="/about/">About Us</a>
+        </li>
+        <li>
+          <a href={labsUrl} target="_blank" rel="noopener">
+            SICO Labs
+          </a>
         </li>
       </ul>
     </div>
