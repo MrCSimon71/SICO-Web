@@ -180,6 +180,31 @@ textarea {
   transform: scaleX(1);
 }
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.primary-navigation>a.nav-link-external {
+  gap: 6px;
+}
+
+.nav-external-arrow {
+  color: var(--color-crimson);
+  font-size: 12px;
+  line-height: 1;
+  transition: transform 160ms ease;
+}
+
+.primary-navigation>a.nav-link-external:hover .nav-external-arrow {
+  transform: translate(2px, -2px);
+}
+
 .primary-navigation>a.header-cta {
   min-height: 44px;
   align-items: center;

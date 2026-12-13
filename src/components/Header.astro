@@ -2,6 +2,7 @@
 import Icon from './Icon.astro';
 const pathname = Astro.url.pathname;
 const isServices = pathname === '/services/';
+const labsUrl = import.meta.env.DEV ? 'http://localhost:4323/' : 'https://labs.sicotechnologies.com';
 ---
 
 <header class="site-header">
@@ -47,6 +48,10 @@ const isServices = pathname === '/services/';
         </div>
       </details>
       <a class:list={['nav-link', pathname === '/about/' && 'is-active']} href="/about/" aria-current={pathname === '/about/' ? 'page' : undefined}>About Us</a>
+      <a class="nav-link nav-link-external" href={labsUrl} target="_blank" rel="noopener">
+        SICO Labs <span class="nav-external-arrow" aria-hidden="true">↗</span>
+        <span class="visually-hidden">(opens in a new tab)</span>
+      </a>
       <a class:list={['nav-link', pathname === '/contact/' && 'is-active']} href="/contact/" aria-current={pathname === '/contact/' ? 'page' : undefined}>Contact</a>
       <a class="header-cta" href="/contact/">
         Build With Us <span class="header-cta-arrow" aria-hidden="true">→</span>
