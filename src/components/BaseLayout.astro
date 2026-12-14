@@ -7,6 +7,7 @@ import "../styles/global.css";
 import Header from "./Header.astro";
 import Footer from "./Footer.astro";
 import ClosingCta from "./ClosingCta.astro";
+import ConsentBanner from "./ConsentBanner.astro";
 
 interface Props {
   title: string;
@@ -30,6 +31,7 @@ const socialImage = new URL(
   "/assets/branding/PNG/sico-social-sharing-1200x800.png",
   Astro.site,
 );
+const gaMeasurementId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID?.trim() ?? "";
 ---
 
 <!doctype html>
@@ -72,11 +74,126 @@ const socialImage = new URL(
         set:html={JSON.stringify(structuredData)}
       />
     )}
+    {gaMeasurementId && (
+      <script is:inline define:vars={{ gaMeasurementId }}>
+        // GA4 runs on the production hostname only, and only after the visitor
+        // accepts analytics cookies (Basic Consent Mode: Google's script is not
+        // loaded at all until then). The landing URL is kept in memory and sent
+        // as page_location, so campaign attribution survives the utm_* cleanup.
+        if (location.hostname === "sicotechnologies.com" && !window.sicoConsent) {
+          const storageKey = "sico-analytics-consent";
+          const maxAge = 180 * 24 * 60 * 60 * 1000;
+          const landingUrl = location.href;
+          let choice = null;
+          let loaded = false;
+
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = function gtag() {
+            window.dataLayer.push(arguments);
+          };
+          window.gtag("consent", "default", {
+            ad_storage: "denied",
+            ad_user_data: "denied",
+            ad_personalization: "denied",
+            analytics_storage: "denied",
+          });
+
+          const params = location.search.slice(1).split("&");
+          const kept = params.filter((param) => {
+            const key = param.split("=")[0].replace(/\+/g, " ");
+            try {
+              return !decodeURIComponent(key).toLowerCase().startsWith("utm_");
+            } catch {
+              return true;
+            }
+          });
+          if (kept.length !== params.length) {
+            const query = kept.filter(Boolean).join("&");
+            history.replaceState(
+              history.state,
+              "",
+              location.pathname + (query ? "?" + query : "") + location.hash,
+            );
+          }
+
+          const loadAnalytics = () => {
+            if (loaded) return;
+            loaded = true;
+            window.gtag("consent", "update", { analytics_storage: "granted" });
+            window.gtag("js", new Date());
+            window.gtag("config", gaMeasurementId, {
+              page_location: landingUrl,
+            });
+            const tag = document.createElement("script");
+            tag.async = true;
+            tag.src =
+              "https://www.googletagmanager.com/gtag/js?id=" +
+              encodeURIComponent(gaMeasurementId);
+            document.head.appendChild(tag);
+          };
+
+          const removeAnalyticsCookies = () => {
+            document.cookie.split(";").forEach((cookie) => {
+              const name = cookie.split("=")[0].trim();
+              if (!/^_g(a|id)/.test(name)) return;
+              ["", "; domain=" + location.hostname, "; domain=." + location.hostname]
+                .forEach((domain) => {
+                  document.cookie = name + "=; Max-Age=0; path=/" + domain;
+                });
+            });
+          };
+
+          try {
+            const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
+            if (
+              saved &&
+              (saved.value === "granted" || saved.value === "denied") &&
+              saved.expires > Date.now()
+            ) {
+              choice = saved.value;
+            } else if (saved) {
+              localStorage.removeItem(storageKey);
+            }
+          } catch {
+            // Storage unavailable or unreadable: treat the visitor as undecided.
+          }
+          if (choice === "granted") loadAnalytics();
+
+          window.sicoConsent = {
+            get choice() {
+              return choice;
+            },
+            set(value) {
+              if (value !== "granted" && value !== "denied") return;
+              choice = value;
+              try {
+                localStorage.setItem(
+                  storageKey,
+                  JSON.stringify({ value, expires: Date.now() + maxAge }),
+                );
+              } catch {
+                // The choice still applies to the current page.
+              }
+              if (value === "granted") {
+                loadAnalytics();
+                return;
+              }
+              window["ga-disable-" + gaMeasurementId] = true;
+              window.gtag("consent", "update", { analytics_storage: "denied" });
+              removeAnalyticsCookies();
+              // Google's script cannot be unloaded, so reload to stop it.
+              if (loaded) location.reload();
+            },
+          };
+        }
+      </script>
+    )}
   </head>
   <body>
     <a class="skip-link" href="#main-content">
       Skip to content
     </a>
+    {gaMeasurementId && <ConsentBanner />}
     <Header />
     <main id="main-content">
       <slot />

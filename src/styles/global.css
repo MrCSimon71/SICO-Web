@@ -587,8 +587,77 @@ textarea {
   gap: 24px;
 }
 
-.footer-bottom a:hover {
+.footer-bottom a:hover,
+.footer-link-button:hover {
   color: #fff;
+}
+
+.footer-link-button {
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: none;
+  cursor: pointer;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.consent-banner {
+  position: fixed;
+  z-index: 200;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  border-top: 4px solid var(--color-crimson);
+  color: #e8e8e8;
+  background: var(--color-ink);
+  box-shadow: 0 -8px 24px rgb(17 17 17 / 18%);
+}
+
+.consent-banner[hidden] {
+  display: none;
+}
+
+.consent-banner-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding-block: 20px;
+}
+
+.consent-banner-copy p {
+  max-width: 760px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.consent-banner-copy .consent-banner-title {
+  margin-bottom: 4px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.consent-banner-copy a {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.consent-banner-actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 12px;
+}
+
+.consent-banner-actions .button {
+  min-width: 112px;
+}
+
+.consent-banner :focus-visible {
+  outline-color: #fff;
 }
 
 .service-divider {
@@ -1809,6 +1878,18 @@ textarea {
 
   .footer-bottom>div {
     gap: 18px;
+  }
+
+  .consent-banner-inner {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 14px;
+    padding-block: 16px;
+  }
+
+  .consent-banner-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
   }
 
   .services-page-hero {

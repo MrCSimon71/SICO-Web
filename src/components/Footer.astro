@@ -2,6 +2,7 @@
 import Icon from "./Icon.astro";
 import { servicePillars } from "../data/services";
 const year = new Date().getFullYear();
+const analyticsEnabled = Boolean(import.meta.env.PUBLIC_GA_MEASUREMENT_ID?.trim());
 const labsUrl = import.meta.env.DEV
   ? "http://localhost:4323/"
   : "https://labs.sicotechnologies.com/?utm_source=sico_technologies&utm_medium=referral&utm_campaign=cross_site_navigation&utm_content=footer_link";
@@ -69,6 +70,16 @@ const labsUrl = import.meta.env.DEV
     <div>
       <a href="/privacy/">Privacy Policy</a>
       <a href="/terms/">Terms of Use</a>
+      {analyticsEnabled && (
+        <button
+          type="button"
+          class="footer-link-button"
+          data-cookie-preferences
+          hidden
+        >
+          Cookie Preferences
+        </button>
+      )}
     </div>
   </div>
 </footer>

@@ -1,0 +1,93 @@
+<section
+  class="consent-banner"
+  aria-labelledby="consent-banner-title"
+  data-consent-banner
+  hidden
+>
+  <div class="container consent-banner-inner">
+    <div class="consent-banner-copy">
+      <p class="consent-banner-title" id="consent-banner-title" tabindex="-1">
+        Your Privacy Matters.
+      </p>
+      <p>
+        We use optional analytics cookies to understand how visitors interact
+        with our website and improve your experience. You can accept or decline
+        these cookies. <a href="/privacy/">Privacy Policy</a>
+      </p>
+    </div>
+    <div class="consent-banner-actions">
+      <button
+        type="button"
+        class="button button-small button-outline"
+        data-consent-choice="denied"
+      >
+        Decline
+      </button>
+      <button
+        type="button"
+        class="button button-small button-outline"
+        data-consent-choice="granted"
+      >
+        Accept
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+  type ConsentChoice = "granted" | "denied";
+  type SicoConsent = {
+    readonly choice: ConsentChoice | null;
+    set(value: ConsentChoice): void;
+  };
+
+  const consent = (window as Window & { sicoConsent?: SicoConsent })
+    .sicoConsent;
+  const banner = document.querySelector<HTMLElement>("[data-consent-banner]");
+
+  if (consent && banner) {
+    const title = banner.querySelector<HTMLElement>("#consent-banner-title");
+    let opener: HTMLElement | null = null;
+
+    const close = () => {
+      banner.hidden = true;
+      opener?.focus();
+      opener = null;
+    };
+
+    // Keep the end of the page (footer links) reachable above the banner.
+    new ResizeObserver(() => {
+      document.body.style.paddingBottom = banner.hidden
+        ? ""
+        : `${banner.offsetHeight}px`;
+    }).observe(banner);
+
+    if (!consent.choice) banner.hidden = false;
+
+    banner
+      .querySelectorAll<HTMLButtonElement>("[data-consent-choice]")
+      .forEach((button) => {
+        button.addEventListener("click", () => {
+          close();
+          consent.set(button.dataset.consentChoice as ConsentChoice);
+        });
+      });
+
+    // Escape closes the banner only when it was reopened from Cookie
+    // Preferences; it never records a choice.
+    banner.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && opener) close();
+    });
+
+    document
+      .querySelectorAll<HTMLButtonElement>("[data-cookie-preferences]")
+      .forEach((button) => {
+        button.hidden = false;
+        button.addEventListener("click", () => {
+          opener = button;
+          banner.hidden = false;
+          title?.focus();
+        });
+      });
+  }
+</script>
